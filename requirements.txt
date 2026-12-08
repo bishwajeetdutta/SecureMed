@@ -1,0 +1,10 @@
+tenseal>=0.3.16
+fastapi
+uvicorn
+python-multipart
+streamlit
+pandas
+numpy
+requests
+fpdf2
+matplotlib

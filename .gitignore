@@ -1,0 +1,8 @@
+venv/
+.venv/
+__pycache__/
+*.pyc
+data/*.ctx
+data/*.db
+data/*.csv
+data/*.pdf
