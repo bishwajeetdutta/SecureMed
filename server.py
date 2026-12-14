@@ -80,7 +80,7 @@ def root_redirect():
     return RedirectResponse(url="/docs")
 
 
-@app.get("/health", tags=API_TAGS)
+@app.get("/health", include_in_schema=False)
 def health_check():
     """Simple health check endpoint."""
     return {"status": "ok", "service": "SecureMed Cloud"}
@@ -201,7 +201,7 @@ def get_uploaded_batches():
     return {"batches": list_batches(get_db_path())}
 
 
-@app.get("/batches/{batch_id}/{attribute_name}/chunks/{chunk_index}", tags=API_TAGS)
+@app.get("/batches/{batch_id}/{attribute_name}/chunks/{chunk_index}", include_in_schema=False)
 def download_ciphertext_chunk(batch_id: str, attribute_name: str, chunk_index: int):
     """Download raw stored ciphertext bytes for a specific chunk."""
     chunk = get_chunk(get_db_path(), batch_id, attribute_name, chunk_index)
