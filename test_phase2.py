@@ -40,8 +40,13 @@ def wait_for_server(url, timeout=15.0):
 
 
 def main():
-    if TEST_DB_PATH.exists():
-        TEST_DB_PATH.unlink()
+    for _ in range(20):
+        try:
+            if TEST_DB_PATH.exists():
+                TEST_DB_PATH.unlink()
+            break
+        except PermissionError:
+            time.sleep(0.5)
 
     env = os.environ.copy()
     env["SECUREMED_DB_PATH"] = str(TEST_DB_PATH)
@@ -281,8 +286,15 @@ def main():
             server_proc.kill()
             server_proc.wait()
 
-        if TEST_DB_PATH.exists():
-            TEST_DB_PATH.unlink()
+        # On Windows the SQLite file can stay locked for a moment after the
+        # server stops, so retry briefly instead of crashing after a passing run.
+        for _ in range(20):
+            try:
+                if TEST_DB_PATH.exists():
+                    TEST_DB_PATH.unlink()
+                break
+            except PermissionError:
+                time.sleep(0.5)
 
 
 if __name__ == "__main__":
