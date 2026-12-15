@@ -325,9 +325,16 @@ def main():
             server_proc.kill()
             server_proc.wait()
 
+        # On Windows the SQLite file can stay locked for a moment after the
+        # server stops, so retry briefly instead of crashing after a passing run.
         for p in (TEST_DB_PATH, TEST_5K_CSV_PATH, TEST_DIRTY_CSV_PATH):
-            if p.exists():
-                p.unlink()
+            for _ in range(20):
+                try:
+                    if p.exists():
+                        p.unlink()
+                    break
+                except PermissionError:
+                    time.sleep(0.5)
 
 
 if __name__ == "__main__":
